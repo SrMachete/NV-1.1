@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calendario de vacaciones y DP</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>Calendario de vacaciones y DP</h1>
+    <div class="controls">
+      <button id="prevMonth">◀</button>
+      <span id="monthYear">Mes Año</span>
+      <button id="nextMonth">▶</button>
+    </div>
+    <div class="toolbar">
+      <button id="btnManage">➕ Agregar asociados</button>
+      <button id="btnExport">⬇️ Exportar</button>
+      <input id="fileImport" type="file" accept=".json" hidden/>
+      <button id="btnImport">⬆️ Importar</button>
+      <span class="status" id="swStatus">Offline listo</span>
+    </div>
+  </header>
+  <main class="grid">
+    <section>
+      <div class="weekdays">
+        <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+      </div>
+      <div id="calendar" class="calendar"></div>
+    </section>
+    <aside id="managePanel" class="panel hidden">
+      <h2>Agregar asociados</h2>
+      <form id="associateForm">
+        <label>Login
+          <input id="loginInput" required placeholder="ej. bricafon"/>
+        </label>
+        <label>Turno
+          <select id="turnoSelect" required></select>
+        </label>
+        <fieldset>
+          <legend>Procesos</legend>
+          <div id="procesosChecks" class="chips"></div>
+        </fieldset>
+        <button type="submit">Guardar asociado</button>
+      </form>
+      <h3>Asociados guardados</h3>
+      <ul id="assocList" class="assoc-list"></ul>
+    </aside>
+  </main>
+  <div id="popup" class="popup hidden">
+    <div class="popup-content">
+      <h3 id="popupDate"></h3>
+      <ul id="assignedList"></ul>
+      <div class="add-section">
+        <select id="selectAssociate"></select>
+        <button id="addAssociateBtn">Agregar al día</button>
+      </div>
+      <button id="closeBtn">Cerrar</button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then(()=>document.getElementById('swStatus').textContent='Listo offline')
+          .catch(()=>document.getElementById('swStatus').textContent='SW error');
+      });
+    }
+  </script>
+</body>
+</html>
